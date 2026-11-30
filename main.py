@@ -20,7 +20,29 @@ class Bot(discord.Client):
 bot = Bot()
 
 @bot.tree.command(description="Check that the bot is alive")
-async def ping(interaction: discord.Interaction):
+async def poll(
+    interaction: discord.Interaction,
+    text: app_commands.Range[str, 1, 100],
+    times: app_commands.Range[int, 1, 5] = 1,
+):
     await interaction.response.send_message("pong")
+
+class FeedbackModal(discord.ui.Modal, title="Feedback"):
+    subject = discord.ui.TextInput(label="Subject", max_length=100)
+    details = discord.ui.TextInput(
+        label="Details",
+        style=discord.TextStyle.paragraph,
+        required=False,
+    )
+
+    async def on_submit(self, interaction: discord.Interaction):
+        await interaction.response.send_message(
+            f"Received: {self.subject.value}",
+            ephemeral=True,  # only the submitter sees it
+        )
+
+@bot.tree.command(description="Send feedback")
+async def feedback(interaction: discord.Interaction):
+    await interaction.response.send_modal(FeedbackModal())
 
 bot.run(BOT_TOKEN)
