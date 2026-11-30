@@ -43,7 +43,7 @@ class PollModal(discord.ui.Modal, title="Create Poll"):
         required=False,
     )
     votes_each = discord.ui.TextInput(
-        label="Votes allowed per person (1-50, 0 means no limit)",
+        label="Votes per person (0 = no limit)",
         default="1",
         max_length=2,
     )
