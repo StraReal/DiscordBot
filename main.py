@@ -3,11 +3,11 @@ import os
 import discord
 from discord import app_commands
 
-with open("secrets.json", 'r', encoding='utf-8') as f:
-    secrets = json.load(f)
+BOT_TOKEN = os.environ.get("BOT_TOKEN")
 
-BOT_TOKEN = secrets["BOT_TOKEN"]
-
+if not BOT_TOKEN:
+    with open("secrets.json", "r", encoding="utf-8") as f:
+        BOT_TOKEN = json.load(f)["BOT_TOKEN"]
 
 class Bot(discord.Client):
     def __init__(self):
